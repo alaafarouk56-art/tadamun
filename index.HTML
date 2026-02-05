@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مصفوفة صلاحيات مؤسسة التضامن - النسخة التفصيلية</title>
+    <title>مصفوفة صلاحيات مؤسسة التضامن - النسخة النهائية</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root { --brand-blue: #004685; --brand-gold: #c99e2e; }
-        body { font-family: 'Tajawal', sans-serif; background-color: #f8fafc; }
+        body { font-family: 'Tajawal', sans-serif; background-color: #f8fafc; scroll-behavior: smooth; }
 
         @media print {
             .no-print { display: none !important; }
@@ -36,12 +36,15 @@
             border: 3px solid #f3f3f3;
             border-top: 3px solid var(--brand-blue);
             border-radius: 50%;
-            width: 24px;
-            height: 24px;
+            width: 32px;
+            height: 32px;
             animation: spin 1s linear infinite;
             display: inline-block;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body class="antialiased text-slate-800">
@@ -53,7 +56,7 @@
             </div>
             <img src="https://mail.al-tadamun.org/mail/skins/elastic/images/logo.svg?s=1512921793" class="h-28 mx-auto mb-6 bg-white p-4 rounded-3xl shadow-2xl relative z-10">
             <h1 class="text-4xl font-black relative z-10 mb-2">مصفوفة صلاحيات مؤسسة التضامن</h1>
-            <p class="text-blue-200 text-lg font-bold tracking-widest relative z-10">نظام التفريغ الشامل - تم ملء كافة الأقسام المفقودة</p>
+            <p class="text-blue-200 text-lg font-bold tracking-widest relative z-10">نظام الاستعلام الرقمي الشامل</p>
         </header>
 
         <main class="max-w-6xl mx-auto px-4 -mt-16 relative z-20">
@@ -64,7 +67,7 @@
                             <span class="w-6 h-6 bg-blue-100 text-[#004685] rounded-full flex items-center justify-center text-xs">1</span>
                             المجموعة الرئيسية:
                         </label>
-                        <select id="mainSelect" onchange="syncSub()" class="select-custom w-full p-5 rounded-2xl border-2 border-slate-100 font-bold text-[#004685] text-lg focus:border-[#c99e2e] outline-none">
+                        <select id="mainSelect" onchange="syncSub()" class="select-custom w-full p-5 rounded-2xl border-2 border-slate-100 font-bold text-[#004685] text-lg focus:border-[#c99e2e] outline-none transition-all">
                             <option value="">-- اختر المجموعة --</option>
                             <option value="1">1. الأهداف والسياسات والخطط العامة</option>
                             <option value="2">2. الهيكل التنظيمي وتوصيف الوظائف</option>
@@ -79,7 +82,7 @@
                             <option value="11">11. شؤون العاملين (الموارد البشرية)</option>
                         </select>
                     </div>
-                    <div id="subContainer" class="opacity-30 pointer-events-none space-y-4">
+                    <div id="subContainer" class="opacity-30 pointer-events-none space-y-4 transition-all">
                         <label class="flex items-center gap-2 text-sm font-black text-slate-500 mb-2 mr-2">
                             <span class="w-6 h-6 bg-blue-100 text-[#004685] rounded-full flex items-center justify-center text-xs">2</span>
                             الإجراء التفصيلي:
@@ -89,26 +92,26 @@
                     </div>
                 </div>
 
-                <div id="moneyField" class="hidden mt-10 p-8 bg-blue-50 border-2 border-dashed border-[#004685] rounded-[2rem]">
+                <div id="moneyField" class="hidden mt-10 p-8 bg-blue-50 border-2 border-dashed border-[#004685] rounded-[2rem] fade-in">
                     <div class="flex flex-col md:flex-row items-center gap-8">
                         <div class="flex-1 text-center md:text-right">
                             <h3 class="font-black text-[#004685] text-xl">القيمة المالية (بالجنيه المصري):</h3>
-                            <p class="text-slate-500 text-sm font-bold mt-1">تتغير صلاحية الاعتماد حسب المبلغ المدخل.</p>
+                            <p class="text-slate-500 text-sm font-bold mt-1">أدخل المبلغ لتحديد مستوى الاعتماد القانوني.</p>
                         </div>
                         <div class="relative w-full md:w-80">
-                            <input type="number" id="amtInput" oninput="renderFinal()" class="w-full p-5 text-3xl font-black rounded-2xl border-3 border-[#004685] text-center outline-none" placeholder="0.00">
+                            <input type="number" id="amtInput" oninput="renderFinal()" class="w-full p-5 text-3xl font-black rounded-2xl border-3 border-[#004685] text-center outline-none focus:ring-4 ring-blue-200 transition-all" placeholder="0.00">
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div id="previewCard" class="hidden bg-white rounded-[2.5rem] p-8 md:p-12 shadow-2xl border-t-[12px] border-[#004685] mb-20">
+            <div id="previewCard" class="hidden bg-white rounded-[2.5rem] p-8 md:p-12 shadow-2xl border-t-[12px] border-[#004685] mb-20 fade-in">
                 <div class="flex flex-col md:flex-row justify-between items-start border-b border-slate-100 pb-8 mb-10 gap-6">
-                    <div>
-                        <span id="pageRef" class="bg-[#c99e2e] text-white px-5 py-1.5 rounded-full text-xs font-black mb-3 inline-block"></span>
+                    <div class="flex-1">
+                        <span id="pageRef" class="bg-[#c99e2e] text-white px-5 py-1.5 rounded-full text-xs font-black mb-3 inline-block uppercase tracking-wider"></span>
                         <h2 id="viewT" class="text-3xl font-black text-slate-800 leading-tight"></h2>
                     </div>
-                    <button onclick="window.print()" class="bg-[#004685] text-white px-10 py-5 rounded-2xl font-black shadow-xl flex items-center gap-4 transition-all hover:bg-blue-800">
+                    <button onclick="window.print()" class="bg-[#004685] text-white px-10 py-5 rounded-2xl font-black shadow-xl flex items-center gap-4 transition-all hover:scale-105 active:scale-95">
                         طباعة المستند
                     </button>
                 </div>
@@ -126,25 +129,28 @@
                         <small class="text-slate-400 font-black block mb-1">العرض</small>
                         <p id="v-v" class="font-black text-lg text-slate-700"></p>
                     </div>
-                    <div class="p-6 bg-[#004685] rounded-3xl border-r-8 border-[#c99e2e]">
-                        <small class="text-blue-200 font-black block mb-1">الاعتماد</small>
+                    <div class="p-6 bg-[#004685] rounded-3xl border-r-8 border-[#c99e2e] shadow-lg">
+                        <small class="text-blue-200 font-black block mb-1">الاعتماد النهائي</small>
                         <p id="v-a" class="font-black text-xl text-white"></p>
                     </div>
                 </div>
 
-                <div id="loadingStatus" class="text-center py-10">
+                <div id="loadingStatus" class="text-center py-10 bg-slate-50 rounded-[2rem] border-2 border-dashed border-slate-200">
                     <div class="loader mb-4"></div>
-                    <p class="font-bold text-slate-500">جاري عرض صورة اللائحة الرسمية...</p>
+                    <p class="font-bold text-slate-500">جاري سحب صورة اللائحة من الأرشيف...</p>
+                </div>
+                
+                <div id="errorMsg" class="hidden text-center py-10 bg-red-50 rounded-[2rem] border-2 border-dashed border-red-200 fade-in">
+                   <div class="text-4xl mb-3">⚠️</div>
+                   <p id="errorText" class="font-black text-red-600 mb-2"></p>
+                   <p class="text-red-400 text-sm font-bold">تأكد من تسمية ملفات الصور بـ (pageX.jpg) ورفعها في نفس المجلد.</p>
+                </div>
+
+                <div class="print-container flex flex-col items-center mt-6">
+                    <img id="officialScan" src="" class="mx-auto shadow-2xl rounded-xl border border-slate-200" style="max-width: 100%; display: none;">
                 </div>
             </div>
         </main>
-    </div>
-
-    <div class="print-container flex flex-col items-center py-10">
-        <img id="officialScan" src="" class="mx-auto shadow-2xl rounded-lg" style="max-width: 1000px; display: none;">
-        <div id="errorMsg" class="no-print text-red-600 bg-red-50 p-6 rounded-2xl font-bold mt-8 hidden border-2 border-red-100">
-            <p id="errorText"></p>
-        </div>
     </div>
 
     <script>
@@ -244,6 +250,7 @@
         function hidePreview() {
             document.getElementById("previewCard").classList.add("hidden");
             document.getElementById("officialScan").style.display = "none";
+            document.getElementById("errorMsg").classList.add("hidden");
         }
 
         function renderFinal() {
@@ -252,6 +259,8 @@
             const amt = parseFloat(document.getElementById("amtInput").value) || 0;
             const card = document.getElementById("previewCard");
             const loading = document.getElementById("loadingStatus");
+            const error = document.getElementById("errorMsg");
+            const img = document.getElementById("officialScan");
 
             if(i !== "") {
                 const item = db[m][i];
@@ -269,19 +278,23 @@
                 document.getElementById("v-r").innerText = item.r;
                 document.getElementById("v-v").innerText = item.v;
                 document.getElementById("v-a").innerText = auth;
-                document.getElementById("pageRef").innerText = `مرجع اللائحة: صفحة رقم (${page})`;
+                document.getElementById("pageRef").innerText = `مستند رقم: صفحة ${page}`;
 
-                const img = document.getElementById("officialScan");
                 card.classList.remove("hidden");
                 loading.classList.remove("hidden");
+                error.classList.add("hidden");
                 img.style.display = "none";
-                img.src = `./page${page}.jpg`; 
+                
+                img.src = `./page${page}.jpg?v=${Date.now()}`; 
 
-                img.onload = () => { img.style.display = "block"; loading.classList.add("hidden"); };
+                img.onload = () => { 
+                    img.style.display = "block"; 
+                    loading.classList.add("hidden"); 
+                };
                 img.onerror = () => { 
                     loading.classList.add("hidden"); 
-                    document.getElementById("errorText").innerText = `صورة الصفحة (page${page}.jpg) غير متوفرة حالياً.`;
-                    document.getElementById("errorMsg").classList.remove("hidden");
+                    error.classList.remove("hidden");
+                    document.getElementById("errorText").innerText = `فشل تحميل صورة الصفحة (${page})`;
                 };
             }
         }
